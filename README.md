@@ -1,192 +1,298 @@
-# EN
-# LTI - Talent Tracking System
+# LTI - Sistema de Seguimiento de Talento (ATS)
 
-This project is a full-stack application with a React frontend and an Express backend using Prisma as an ORM. The frontend is initiated with Create React App, and the backend is written in TypeScript.
+Este proyecto es una aplicación full-stack para la gestión de candidatos en un sistema ATS (Applicant Tracking System). Incluye un frontend en React y un backend en Express usando Prisma como ORM. El frontend se inicia con Create React App y el backend está escrito en TypeScript.
 
-## Directory and File Explanation
+## 🎯 Funcionalidades
 
-- `backend/`: Contains the server-side code written in Node.js.
-  - `src/`: Contains the source code for the backend.
-    - `index.ts`:  The entry point for the backend server.
-  - `prisma/`: Contains the Prisma schema file for ORM.
-  - `tsconfig.json`: TypeScript configuration file.
-  - `.env`: Contains the environment variables.
-- `frontend/`: Contains the client-side code written in React.
-  - `src/`: Contains the source code for the frontend.
-  - `public/`: Contains static files such as the HTML file and images.
-  - `build/`: Contains the production-ready build of the frontend.
-- `docker-compose.yml`: Contains the Docker Compose configuration to manage your application's services.
-- `README.md`: This file contains information about the project and instructions on how to run it.
+### Funcionalidad Principal: Añadir Candidatos
 
-## Project Structure
+El sistema permite a los reclutadores añadir candidatos al sistema ATS con las siguientes características:
 
-The project is divided into two main directories: `frontend` and `backend`.
+- ✅ **Dashboard del Reclutador**: Interfaz intuitiva con acceso rápido para añadir candidatos
+- ✅ **Formulario Completo**: Captura de información del candidato (nombre, apellido, email, teléfono, dirección, educación, experiencia)
+- ✅ **Carga de CVs**: Soporte para archivos PDF y DOCX (máximo 5MB)
+- ✅ **Validaciones**: Validación en tiempo real de campos obligatorios y formatos
+- ✅ **Mensajes de Confirmación**: Feedback claro al usuario sobre el éxito o error de las operaciones
+- ✅ **Diseño Responsive**: Funciona correctamente en dispositivos móviles, tablets y desktop
 
-### Frontend
+## 📁 Estructura del Proyecto
 
-The frontend is a React application, and its main files are located in the `src` directory. The `public` directory contains static assets, and the build directory contains the production `build` of the application.
+```
+AI4Devs-lab-ides-202510-RO/
+├── backend/                 # Servidor Express con TypeScript
+│   ├── src/
+│   │   ├── controllers/     # Controladores de la API
+│   │   │   └── candidateController.ts
+│   │   ├── middleware/      # Middleware personalizado
+│   │   │   └── upload.ts   # Configuración de Multer para archivos
+│   │   ├── routes/          # Rutas de la API
+│   │   │   └── candidateRoutes.ts
+│   │   ├── utils/           # Utilidades
+│   │   │   └── validation.ts
+│   │   └── index.ts         # Punto de entrada del servidor
+│   ├── prisma/
+│   │   ├── schema.prisma    # Esquema de Prisma
+│   │   └── migrations/      # Migraciones de base de datos
+│   ├── uploads/
+│   │   └── cvs/             # Almacenamiento de CVs subidos
+│   ├── .env                  # Variables de entorno
+│   └── package.json
+├── frontend/                # Aplicación React con TypeScript
+│   ├── src/
+│   │   ├── components/      # Componentes React
+│   │   │   └── CandidateForm.tsx
+│   │   ├── pages/           # Páginas/Vistas
+│   │   │   └── RecruiterDashboard.tsx
+│   │   ├── services/        # Servicios API
+│   │   │   └── candidateService.ts
+│   │   ├── types/           # Definiciones TypeScript
+│   │   │   └── candidate.ts
+│   │   └── App.tsx
+│   └── package.json
+├── docker-compose.yml       # Configuración de Docker para PostgreSQL
+└── README.md
+```
 
-### Backend
+## 🚀 Primeros Pasos
 
-El backend es una aplicación Express escrita en TypeScript.
-- The `src` directory contains the source code
-- The `prisma` directory contains the Prisma schema.
+### Prerrequisitos
 
-## First steps
+- Node.js (v16 o superior)
+- npm o yarn
+- Docker Desktop (para la base de datos PostgreSQL)
+- Git
 
-To get started with this project, follow these steps:
+### Instalación
 
-1. Clone the repo
-2. install the dependencias for frontend and backend
-```sh
-cd frontend
-npm install
+1. **Clona el repositorio:**
+```bash
+git clone <url-del-repositorio>
+cd AI4Devs-lab-ides-202510-RO
+```
 
-cd ../backend
+2. **Instala las dependencias del backend:**
+```bash
+cd backend
 npm install
 ```
-3. Build the backend server
+
+3. **Instala las dependencias del frontend:**
+```bash
+cd ../frontend
+npm install
 ```
+
+### Configuración de la Base de Datos
+
+1. **Inicia Docker Desktop** (asegúrate de que esté corriendo)
+
+2. **Inicia el contenedor de PostgreSQL:**
+```bash
+# Desde la raíz del proyecto
+docker-compose up -d
+```
+
+Esto iniciará PostgreSQL en el puerto **5433** (para evitar conflictos con instalaciones locales).
+
+3. **Configura las variables de entorno del backend:**
+```bash
+cd backend
+```
+
+Crea o verifica el archivo `.env` con el siguiente contenido:
+```
+DATABASE_URL="postgresql://LTIdbUser:D1ymf8wyQEGthFR1E9xhCq@localhost:5433/LTIdb?schema=public"
+```
+
+4. **Genera el cliente de Prisma:**
+```bash
+npm run prisma:generate
+```
+
+5. **Ejecuta las migraciones:**
+```bash
+npx prisma migrate dev
+```
+
+Esto creará la tabla `Candidate` en la base de datos.
+
+### Ejecutar la Aplicación
+
+#### Backend
+
+1. **Compila el backend:**
+```bash
 cd backend
 npm run build
-````
-4. Run the backend server
-```
-cd backend
-npm run dev 
 ```
 
-5. In a new terminal window, build the frontend server:
+2. **Inicia el servidor en modo desarrollo:**
+```bash
+npm run dev
 ```
-cd frontend
-npm run build
-```
-6. Start the frontend server
-```
+
+El servidor estará disponible en `http://localhost:3010`
+
+#### Frontend
+
+1. **En una nueva terminal, inicia el frontend:**
+```bash
 cd frontend
 npm start
 ```
 
-The backend server will be running at http://localhost:3010, and the frontend will be available at http://localhost:3000.
+El frontend estará disponible en `http://localhost:3000`
 
-## Docker y PostgreSQL
+## 📡 API Endpoints
 
-This project uses Docker to run a PostgreSQL database. Here's how to get it up and running:
+### POST `/api/candidates`
+Crea un nuevo candidato.
 
-Install Docker on your machine if you haven't done so already. You can download it here.
-Navigate to the root directory of the project in your terminal.
-Run the following command to start the Docker container:
+**Request (form-data):**
+- `firstName` (string, requerido): Nombre del candidato
+- `lastName` (string, requerido): Apellido del candidato
+- `email` (string, requerido): Correo electrónico (debe ser único)
+- `phone` (string, opcional): Teléfono
+- `address` (string, opcional): Dirección
+- `education` (string, opcional): Educación
+- `experience` (string, opcional): Experiencia laboral
+- `cv` (file, opcional): Archivo CV (PDF o DOCX, máximo 5MB)
+
+**Response (201):**
+```json
+{
+  "success": true,
+  "message": "Candidato añadido exitosamente al sistema",
+  "data": {
+    "id": 1,
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "email": "juan@example.com",
+    ...
+  }
+}
 ```
-docker-compose up -d
+
+### GET `/api/candidates`
+Obtiene todos los candidatos (útil para testing).
+
+**Response (200):**
+```json
+{
+  "success": true,
+  "count": 10,
+  "data": [...]
+}
 ```
-This will start a PostgreSQL database in a Docker container. The -d flag runs the container in detached mode, meaning it runs in the background.
 
-To access the PostgreSQL database, you can use any PostgreSQL client with the following connection details:
- - Host: localhost
- - Port: 5432
- - User: postgres
- - Password: password
- - Database: mydatabase
+## 🗄️ Base de Datos
 
-Please replace User, Password, and Database with the actual user, password, and database name specified in your .env file.
+### Modelo Candidate
 
-To stop the Docker container, run the following command:
+```prisma
+model Candidate {
+  id          Int      @id @default(autoincrement())
+  firstName   String
+  lastName    String
+  email       String   @unique
+  phone       String?
+  address     String?
+  education   String?
+  experience  String?
+  cvPath      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
 ```
-docker-compose down
-```
-# ES
-# LTI - Sistema de Seguimiento de Talento
 
-Este proyecto es una aplicación full-stack con un frontend en React y un backend en Express usando Prisma como ORM. El frontend se inicia con Create React App y el backend está escrito en TypeScript.
+### Conexión a PostgreSQL
 
-## Explicación de Directorios y Archivos
+**Detalles de conexión:**
+- Host: `localhost`
+- Port: `5433` (puerto externo, interno del contenedor es 5432)
+- User: `LTIdbUser`
+- Password: `D1ymf8wyQEGthFR1E9xhCq`
+- Database: `LTIdb`
 
-- `backend/`: Contiene el código del lado del servidor escrito en Node.js.
-  - `src/`: Contiene el código fuente para el backend.
-    - `index.ts`: El punto de entrada para el servidor backend.
-  - `prisma/`: Contiene el archivo de esquema de Prisma para ORM.
-  - `tsconfig.json`: Archivo de configuración de TypeScript.
-  - `.env`: Contiene las variables de entorno.
-- `frontend/`: Contiene el código del lado del cliente escrito en React.
-  - `src/`: Contiene el código fuente para el frontend.
-  - `public/`: Contiene archivos estáticos como el archivo HTML e imágenes.
-  - `build/`: Contiene la construcción lista para producción del frontend.
-- `docker-compose.yml`: Contiene la configuración de Docker Compose para gestionar los servicios de tu aplicación.
-- `README.md`: Este archivo contiene información sobre el proyecto e instrucciones sobre cómo ejecutarlo.
-
-## Estructura del Proyecto
-
-El proyecto está dividido en dos directorios principales: `frontend` y `backend`.
-
-### Frontend
-
-El frontend es una aplicación React y sus archivos principales están ubicados en el directorio `src`. El directorio `public` contiene activos estáticos y el directorio `build` contiene la construcción de producción de la aplicación.
+## 🛠️ Scripts Disponibles
 
 ### Backend
 
-El backend es una aplicación Express escrita en TypeScript.
-- El directorio `src` contiene el código fuente
-- El directorio `prisma` contiene el esquema de Prisma.
+- `npm run dev`: Inicia el servidor en modo desarrollo con hot-reload
+- `npm run build`: Compila TypeScript a JavaScript
+- `npm start`: Inicia el servidor en modo producción
+- `npm test`: Ejecuta los tests
+- `npm run prisma:generate`: Genera el cliente de Prisma
+- `npx prisma migrate dev`: Crea y aplica migraciones
 
-## Primeros Pasos
+### Frontend
 
-Para comenzar con este proyecto, sigue estos pasos:
+- `npm start`: Inicia la aplicación en modo desarrollo
+- `npm run build`: Construye la aplicación para producción
+- `npm test`: Ejecuta los tests
 
-1. Clona el repositorio.
-2. Instala las dependencias para el frontend y el backend:
-```sh
-cd frontend
-npm install
+## 🔒 Validaciones Implementadas
 
-cd ../backend
-npm install
-```
-3. Construye el servidor backend:
-```
-cd backend
-npm run build
-````
-4. Inicia el servidor backend:
-```
-cd backend
-npm run dev 
-```
+### Frontend
+- Validación de campos obligatorios (nombre, apellido, email)
+- Validación de formato de email
+- Validación de formato de teléfono (opcional)
+- Validación de tipo y tamaño de archivo CV (PDF/DOCX, máximo 5MB)
+- Validación en tiempo real (onBlur)
 
-5. En una nueva ventana de terminal, construye el servidor frontend:
-```
-cd frontend
-npm run build
-```
-6. Inicia el servidor frontend:
-```
-cd frontend
-npm start
-```
+### Backend
+- Validación de datos antes de insertar en la base de datos
+- Verificación de email único
+- Validación de tipo y tamaño de archivo
+- Manejo de errores con códigos HTTP apropiados
 
-El servidor backend estará corriendo en http://localhost:3010 y el frontend estará disponible en http://localhost:3000.
+## 📝 Notas Importantes
 
-## Docker y PostgreSQL
+- El puerto de PostgreSQL es **5433** (no 5432) para evitar conflictos con instalaciones locales
+- Los archivos CV se almacenan en `backend/uploads/cvs/`
+- El backend sirve archivos estáticos desde `/uploads`
+- CORS está configurado para permitir requests desde `http://localhost:3000`
 
-Este proyecto usa Docker para ejecutar una base de datos PostgreSQL. Así es cómo ponerlo en marcha:
+## 🐳 Docker
 
-Instala Docker en tu máquina si aún no lo has hecho. Puedes descargarlo desde aquí.
-Navega al directorio raíz del proyecto en tu terminal.
-Ejecuta el siguiente comando para iniciar el contenedor Docker:
-```
+### Iniciar el contenedor
+```bash
 docker-compose up -d
 ```
-Esto iniciará una base de datos PostgreSQL en un contenedor Docker. La bandera -d corre el contenedor en modo separado, lo que significa que se ejecuta en segundo plano.
 
-Para acceder a la base de datos PostgreSQL, puedes usar cualquier cliente PostgreSQL con los siguientes detalles de conexión:
- - Host: localhost
- - Port: 5432
- - User: postgres
- - Password: password
- - Database: mydatabase
-
-Por favor, reemplaza User, Password y Database con el usuario, la contraseña y el nombre de la base de datos reales especificados en tu archivo .env.
-
-Para detener el contenedor Docker, ejecuta el siguiente comando:
-```
+### Detener el contenedor
+```bash
 docker-compose down
 ```
+
+### Ver logs del contenedor
+```bash
+docker-compose logs -f db
+```
+
+## 🧪 Testing
+
+Para probar la funcionalidad:
+
+1. Asegúrate de que el backend y frontend estén corriendo
+2. Abre `http://localhost:3000` en tu navegador
+3. Haz clic en "Añadir Nuevo Candidato"
+4. Completa el formulario y envía
+
+## 📚 Tecnologías Utilizadas
+
+- **Frontend**: React 18, TypeScript, CSS3
+- **Backend**: Node.js, Express, TypeScript
+- **Base de Datos**: PostgreSQL
+- **ORM**: Prisma
+- **File Upload**: Multer
+- **Containerización**: Docker, Docker Compose
+
+## 📄 Licencia
+
+Ver archivo LICENSE.md para más información.
+
+---
+
+**Versión**: 1.0.0  
+**Última actualización**: Noviembre 2025
